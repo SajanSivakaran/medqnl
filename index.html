@@ -607,6 +607,41 @@ body.dark .article-content mark,
 body.dark #articleText mark,
 body.dark #drawerArticleText mark,
 body.dark .note-editor mark{color:#26352f!important;background-color:#fff2a8!important;-webkit-text-fill-color:#26352f!important}
+
+/* MedQNL visual finish: consistent Dutch clinical palette */
+:root{--navy:#214e45;--navy2:#2f6658;--blue:#477f70;--blue2:#e5eee8;--ink:#26352f;--muted:#697a70;--line:#d9e2d8;--bg:#f8f6f0;--card:#fffdf8;--green:#28634c;--greenbg:#e3eee5}
+.side{background:#214e45;color:#edf4ee}
+.navlabel{color:#b9d1c3}
+.nav{color:#edf4ee}
+.nav:hover,.nav.active{background:#2f6658;color:#fff}
+.nav:hover{box-shadow:0 5px 13px rgba(0,0,0,.13)}
+.lib-side{background:#f1f5ef;border-right-color:#d9e2d8}
+.lib-side button[data-art]{color:#53665c}
+.lib-side button[data-art]:hover{background:#e5eee8;color:#214e45}
+.lib-side button[data-art].active{background:#e0ebe2;color:#214e45;border-left-color:#477f70}
+.lib-library-head{background:#f4f6f0}
+.lib-library-search{border-color:#d9e2d8}
+.ivtg-landing{max-width:1120px;margin:0 auto}
+.ivtg-welcome{border:1px solid #d9e2d8;background:linear-gradient(135deg,#214e45,#2f6658);color:#fff;border-radius:18px;padding:30px;margin-bottom:20px;box-shadow:0 8px 26px rgba(33,78,69,.12)}
+.ivtg-welcome .small{color:#d5e7db;letter-spacing:1.2px;font-weight:700}
+.ivtg-welcome h2{color:#fff;font-size:30px;margin:8px 0}
+.ivtg-welcome p{color:#e4eee7;max-width:680px;line-height:1.6}
+.ivtg-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.ivtg-start-card,.ivtg-subject-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.ivtg-start-card h3{color:var(--navy);margin:8px 0}
+.ivtg-start-card p{color:var(--muted);line-height:1.5}
+.ivtg-card-icon{color:var(--blue)}
+.question-image{margin:16px 0 20px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.question-image .image-preview{display:block;max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;margin:0 auto;border-radius:8px}
+.question-image figcaption{font-size:11px;line-height:1.5;color:var(--muted);margin-top:8px;text-align:left}
+.question-image figcaption a{color:var(--blue);text-decoration:underline}
+body.dark .side{background:#172d25}
+body.dark .lib-side{background:#1b3027}
+body.dark .lib-side button[data-art]{color:#c3d2c7}
+body.dark .lib-side button[data-art]:hover,body.dark .lib-side button[data-art].active{background:#294638;color:#eaf3ec}
+body.dark .ivtg-welcome{background:linear-gradient(135deg,#172d25,#244638);border-color:#3c5549}
+@media(max-width:760px){.ivtg-start-grid{grid-template-columns:1fr}.ivtg-welcome{padding:22px}.ivtg-welcome h2{font-size:25px}.question-image{padding:8px}}
+
 </style>
 </head>
 <body class="gate-locked">
@@ -2240,7 +2275,7 @@ function questionBody(){
   opts="<div class='field'><label>Jouw antwoord</label><textarea data-open-answer='"+esc(q.id)+"' "+(draft&&draft.graded?"disabled":"")+" style='min-height:190px' placeholder='Schrijf hier je antwoord...'>"+esc(draft.text||"")+"</textarea></div>"+(!draft.graded?"<div style='display:flex;align-items:center;gap:10px'><button class='btn primary' data-grade-open='"+esc(q.id)+"'>Laat AI nakijken</button><span class='small muted' data-open-status='"+esc(q.id)+"'></span></div>":"")+gh;
  }
  var expl=!open&&submitted?"<div class='explain'><div class='title'>"+(raw===q.correct?"Correct":"Onjuist")+"</div><div class='question-explanation-rich'>"+(q.explanationRichHtml?renderInlineImages(applyStarBoldHtml(sanitizeRichHtml(q.explanationRichHtml))):md(q.explanation||""))+"</div><div class='box good'><strong>Leerdoel</strong><div>"+md(q.objective||"")+"</div></div><div class='footnotes'><strong>Voetnoten en bronnen</strong>"+srcFoot(q.sourceIds||[])+"</div></div>":"";
- var im=q.image?"<img class='image-preview' src='"+esc(q.image)+"'>":"";
+ var im=q.image?"<figure class='question-image'><img class='image-preview' src='"+esc(q.image)+"' alt='"+esc(q.imageAlt||q.title||'Medische afbeelding')+"' loading='lazy'><figcaption>"+esc(q.imageCaption||q.imageCredit||'Medische afbeelding')+(q.imageCredit?" · <a href='https://commons.wikimedia.org/wiki/File:Psoriasis2010.JPG' target='_blank' rel='noopener'>bron en licentie</a>":"")+"</figcaption></figure>":"";
  return "<div class='qwrap'><aside class='qnav'>"+nums+"</aside><section class='qcard'><div class='qtop'><strong>"+esc(q.subject)+" "+(q.qbankSubsection?"• "+esc(q.qbankSubsection):"")+(q.topic?" • "+esc(q.topic):"")+"</strong><div style='display:flex;align-items:center;gap:8px'><span class='small muted'>"+esc(q.difficulty||"")+" · "+esc(String(q.points||1))+" pt"+(session&&session.ivtg?" · β "+esc(String(Math.round(ivtgBeta(q)*100)/100)):"")+"</span><button type='button' class='ivtg-mark-question ivtg-mark-star "+(marked?"active":"")+"' data-mark-question='"+esc(q.id)+"' aria-label='"+(marked?"Vraag verwijderen uit favorieten":"Vraag markeren als favoriet")+"' aria-pressed='"+(marked?"true":"false")+"' title='"+(marked?"Verwijder favoriet":"Markeer als favoriet")+"'>"+(marked?"★":"☆")+"</button></div></div><div class='qbody'>"+(q.caseText?"<div class='case'><div class='case-label'>Casus</div><div>"+md(q.caseText)+"</div></div>":"")+im+"<div class='question-stem-live'>"+renderQuestionRichHtml(q)+"</div>"+opts+expl+"</div><div class='bottom'><span class='small muted'>"+(open?"Beantwoord en laat de AI volgens het modelantwoord en de rubric beoordelen.":"Klik op A, B, C of D om te antwoorden.")+"</span>"+(submitted?"<button class='btn primary' id='next'>"+(session.index===session.questions.length-1?"Resultaat":"Volgende")+"</button>":"")+"</div></section></div>";
 }
 function questionPage(){
