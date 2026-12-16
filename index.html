@@ -2276,7 +2276,7 @@ function questionBody(){
   opts="<div class='field'><label>Jouw antwoord</label><textarea data-open-answer='"+esc(q.id)+"' "+(draft&&draft.graded?"disabled":"")+" style='min-height:190px' placeholder='Schrijf hier je antwoord...'>"+esc(draft.text||"")+"</textarea></div>"+(!draft.graded?"<div style='display:flex;align-items:center;gap:10px'><button class='btn primary' data-grade-open='"+esc(q.id)+"'>Laat AI nakijken</button><span class='small muted' data-open-status='"+esc(q.id)+"'></span></div>":"")+gh;
  }
  var expl=!open&&submitted?"<div class='explain'><div class='title'>"+(raw===q.correct?"Correct":"Onjuist")+"</div><div class='question-explanation-rich'>"+(q.explanationRichHtml?renderInlineImages(applyStarBoldHtml(sanitizeRichHtml(q.explanationRichHtml))):md(q.explanation||""))+"</div><div class='box good'><strong>Leerdoel</strong><div>"+md(q.objective||"")+"</div></div><div class='footnotes'><strong>Voetnoten en bronnen</strong>"+srcFoot(q.sourceIds||[])+"</div></div>":"";
- var im=q.image?"<figure class='question-image'><img class='image-preview' src='"+esc(q.image)+"' alt='"+esc(q.imageAlt||q.title||'Medische afbeelding')+"' loading='lazy'><figcaption>"+esc(q.imageCaption||q.imageCredit||'Medische afbeelding')+(q.imageCredit?" · <a href='https://commons.wikimedia.org/wiki/File:Psoriasis2010.JPG' target='_blank' rel='noopener'>bron en licentie</a>":"")+"</figcaption></figure>":"";
+ var im=q.image?"<figure class='question-image'><img class='image-preview' src='"+esc(q.image)+"' alt='"+esc(q.imageAlt||q.title||'Medische afbeelding')+"' loading='lazy'><figcaption>"+esc(q.imageCaption||q.imageCredit||'Medische afbeelding')+(q.imageCredit?" · <a href=''+esc(q.imageSourceUrl||'https://commons.wikimedia.org/wiki/File:Psoriasis2010.JPG')+'' target='_blank' rel='noopener'>bron en licentie</a>":"")+"</figcaption></figure>":"";
  return "<div class='qwrap'><aside class='qnav'>"+nums+"</aside><section class='qcard'><div class='qtop'><strong>"+esc(q.subject)+" "+(q.qbankSubsection?"• "+esc(q.qbankSubsection):"")+(q.topic?" • "+esc(q.topic):"")+"</strong><div style='display:flex;align-items:center;gap:8px'><span class='small muted'>"+esc(q.difficulty||"")+" · "+esc(String(q.points||1))+" pt"+(session&&session.ivtg?" · β "+esc(String(Math.round(ivtgBeta(q)*100)/100)):"")+"</span><button type='button' class='ivtg-mark-question ivtg-mark-star "+(marked?"active":"")+"' data-mark-question='"+esc(q.id)+"' aria-label='"+(marked?"Vraag verwijderen uit favorieten":"Vraag markeren als favoriet")+"' aria-pressed='"+(marked?"true":"false")+"' title='"+(marked?"Verwijder favoriet":"Markeer als favoriet")+"'>"+(marked?"★":"☆")+"</button></div></div><div class='qbody'>"+(q.caseText?"<div class='case'><div class='case-label'>Casus</div><div>"+md(q.caseText)+"</div></div>":"")+im+"<div class='question-stem-live'>"+renderQuestionRichHtml(q)+"</div>"+opts+expl+"</div><div class='bottom'><span class='small muted'>"+(open?"Beantwoord en laat de AI volgens het modelantwoord en de rubric beoordelen.":"Klik op A, B, C of D om te antwoorden.")+"</span>"+(submitted?"<button class='btn primary' id='next'>"+(session.index===session.questions.length-1?"Resultaat":"Volgende")+"</button>":"")+"</div></section></div>";
 }
 function questionPage(){
@@ -2286,7 +2286,7 @@ function questionPage(){
  return body;
 }
 function ivtg(){
- var buttons="",i,j,q;
+ var buttons="",i,j,q,totalIvtg=ivtgEligiblePool("Alle onderwerpen","mixed").length;
  for(i=0;i<IVTG_MAIN_SUBJECTS.length;i++){
   var subject=IVTG_MAIN_SUBJECTS[i],count=0;
   for(j=0;j<state.questions.length;j++){q=state.questions[j];if(q.subject===subject&&((q.modules||{qbank:true,ivtg:true}).ivtg!==false)&&!isQbankSubject(q.subject))count++}
@@ -2294,7 +2294,7 @@ function ivtg(){
  }
  return shell("<div class='pagehead ivtg-landing-head'><div><h1>iVTG Trainer</h1><p>Oefen met klinische casussen in de aparte iVTG-omgeving.</p></div></div>"+
  "<div class='ivtg-landing'>"+
- "<div class='ivtg-welcome'><div class='small'>MEDQNL • IVTG TRAINER</div><h2>Oefen adaptief met medische kennis.</h2><p>De echte iVTG bestaat uit 135 meerkeuzevragen: 120 gekalibreerde vragen en 15 nieuwe experimentele vragen. MedQNL gebruikt een CAT-achtig oefenmodel; zolang de eigen vragenbank kleiner is, start een korte adaptieve sessie. De WLE-uitkomst is een oefenindicatie en geen officiële iVTG-score.</p></div>"+
+ "<div class='ivtg-welcome'><div class='small'>MEDQNL • IVTG TRAINER</div><h2>Oefen adaptief met medische kennis.</h2><p>De echte iVTG bestaat uit 135 meerkeuzevragen: 120 gekalibreerde vragen en 15 nieuwe experimentele vragen. MedQNL heeft momenteel "+totalIvtg+" eigen oefenvragen; daarom start nu een korte adaptieve sessie van maximaal 20 vragen. De WLE-uitkomst is een oefenindicatie en geen officiële iVTG-score.</p></div>"+
  "<div class='ivtg-start-grid'>"+
  "<div class='ivtg-start-card'><div class='ivtg-card-icon'>▶</div><h3>Start</h3><p>Start een gemengde iVTG-sessie.</p><button class='btn primary' id='startivtg'>Start</button></div>"+
  "<div class='ivtg-start-card'><div class='ivtg-card-icon'>≡</div><h3>Per onderwerp</h3><p>Kies één iVTG-onderwerp.</p></div>"+
