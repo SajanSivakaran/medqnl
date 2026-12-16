@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "language": "nl-NL",
+    "scope": "Medische kennis en klinisch redeneren relevant voor Nederlandse geneeskunde en Nederlandse IVTG-toetsing.",
+    "exclude": [
+      "Buitenlandse zorgverzekerings- en vergoedingsstelsels",
+      "Buitenlandse verwijspaden en nationale zorgorganisatie",
+      "Buitenlandse wetgeving en lokale behandelprotocollen die niet op Nederland van toepassing zijn"
+    ],
+    "question_modes": {
+      "knowledge": "Kennischeck: anatomie, fysiologie, pathologie, farmacologie en medische begrippen.",
+      "clinical": "Toepassen: Nederlandstalige klinische casus, diagnostiek, differentiaaldiagnose en beleid."
+    },
+    "review": "Vertaal niet blind. Beoordeel medische juistheid, Nederlandse terminologie, richtlijnconformiteit, licentie, duplicaten en regionale zorgcontext voordat items in productie komen."
+  },
+  "datasets": [
+    {
+      "name": "MedMCQA",
+      "repository": "https://github.com/medmcqa/medmcqa",
+      "license": "MIT repository; controleer herkomstvoorwaarden per item",
+      "status": "candidate",
+      "use": "Kennischeck en klinische basisconcepten na Nederlandse inhoudsfilter",
+      "exclude_context": "Indiase examencontext, lokale zorgpaden en lokale regelgeving"
+    },
+    {
+      "name": "MedQA",
+      "repository": "https://github.com/jind11/MedQA",
+      "license": "Repository LICENSE aanwezig; onderliggende examencorpus en meegeleverde bronnen apart verifiëren",
+      "status": "candidate",
+      "use": "Klinische redenering na controle van herkomst en hergebruik",
+      "exclude_context": "US/Chinese/Taiwanese zorgsysteem, verzekeringen, lokale regelgeving en nationale zorgpaden"
+    },
+    {
+      "name": "PubMedQA",
+      "repository": "https://github.com/pubmedqa/pubmedqa",
+      "license": "MIT repository; artikel-/abstractrechten blijven afzonderlijk relevant",
+      "status": "candidate",
+      "use": "Wetenschappelijke kennischeck en evidence interpretation",
+      "exclude_context": "Geen lokaal zorgsysteem; behoud wetenschappelijke nuance en context"
+    },
+    {
+      "name": "LiveQA Medical Task TREC 2017",
+      "repository": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017",
+      "license": "Per databestand controleren",
+      "status": "candidate",
+      "use": "Kennisvragen na medische en licentiecontrole",
+      "exclude_context": "Publieksvragen kunnen VS-context of achterhaalde informatie bevatten"
+    },
+    {
+      "name": "MedQuAD",
+      "repository": "https://github.com/abachaa/MedQuAD",
+      "license": "Per broncollectie en bronpagina controleren",
+      "status": "candidate",
+      "use": "Kennischeck na Nederlandse vertaling en bronverificatie",
+      "exclude_context": "Bronnen zijn onder meer Amerikaanse gezondheidsinstanties; geen Amerikaanse verzekerings- of zorgpaden overnemen"
+    },
+    {
+      "name": "MedQA Dutch",
+      "repository": "https://huggingface.co/datasets/UMCU/MedQA_Dutch",
+      "license": "Dataset card noemt onbekende upstream licentie en permissieve CC BY interpretatie; juridisch niet voldoende bevestigd",
+      "status": "blocked-license-review",
+      "use": "Niet importeren totdat rechten op upstream MedQA bevestigd zijn",
+      "exclude_context": "Filter US-specifieke zorgorganisatie en behandelcontext"
+    }
+  ]
+}
